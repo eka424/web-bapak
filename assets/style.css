@@ -1,0 +1,108 @@
+/* assets/style.css */
+body { font-family: Arial, sans-serif; background:#f6f6f6; margin:0; padding:20px; }
+.container { max-width: 980px; margin: 0 auto; background:#fff; padding:18px; border-radius:10px; }
+a { text-decoration:none; }
+.btn { display:inline-block; padding:10px 14px; border-radius:8px; background:#111; color:#fff; }
+.btn.secondary { background:#444; }
+.btn.danger { background:#b00020; }
+table { width:100%; border-collapse: collapse; }
+th, td { border:1px solid #222; padding:8px; font-size:14px; }
+th { background:#efefef; }
+.row { display:flex; gap:12px; flex-wrap:wrap; }
+.col { flex:1; min-width:240px; }
+input, select, textarea { width:100%; padding:10px; border:1px solid #ccc; border-radius:8px; box-sizing:border-box; }
+label { font-size:13px; color:#333; display:block; margin:8px 0 6px; }
+.small { font-size:12px; color:#666; }
+hr { border:0; border-top:1px solid #ddd; margin:16px 0; }
+
+/* layout preview mirip dokumen */
+.paper { background:#fff; padding:24px; }
+.doc-title { text-align:center; font-weight:800; letter-spacing:1px; }
+.doc-sub { text-align:center; margin-top:4px; font-weight:700; }
+.doc-meta { margin-top:16px; line-height:1.55; }
+.right { text-align:right; }
+.center { text-align:center; }
+.signature { margin-top:26px; display:flex; justify-content:flex-end; }
+.signature .box { width:280px; text-align:center; }
+.signature .spacer { height:70px; }
+@media print {
+  body { background:#fff; padding:0; }
+  .container { max-width:none; border-radius:0; padding:0; }
+  .no-print { display:none !important; }
+  .paper { padding:0; }
+
+  /* KOP SURAT */
+.kop { display:flex; align-items:center; gap:18px; }
+.kop .logo { width:120px; }
+.kop .logo img { width:120px; height:auto; display:block; }
+.kop .info { flex:1; text-align:center; }
+.kop .info .nama { font-size:26px; font-weight:800; letter-spacing:1px; }
+.kop .info .line { font-size:12px; margin-top:4px; }
+.kop-divider { border:0; border-top:2px solid #000; margin:12px 0 16px; }
+
+/* === MOBILE FRIENDLY === */
+.table-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+.table-wrap table { min-width: 720px; }
+
+.actionbar {
+  display:flex; gap:10px; justify-content:flex-end; align-items:center;
+  flex-wrap:wrap;
+}
+.actionbar .btn { padding:12px 14px; border-radius:10px; }
+
+@media (max-width: 640px){
+  body { padding: 10px; }
+  .container { padding: 12px; border-radius: 12px; }
+  h2 { font-size: 18px; }
+
+  .row { flex-direction: column; }
+  .col { min-width: 100%; }
+
+  input, select, textarea { padding: 12px; font-size: 16px; } /* biar enak di tap */
+  th, td { font-size: 12px; padding: 8px; }
+
+  .no-print.action-top { flex-direction: column; align-items: stretch; }
+  .actionbar { justify-content: stretch; }
+  .actionbar .btn { width: 100%; text-align:center; }
+
+  /* kop biar nggak kepotong */
+  .kop { grid-template-columns: 70px 1fr 70px; }
+  .kop .kop-logo img { width: 60px; height: 60px; }
+  .kop .kop-info .nama { font-size: 20px; }
+
+  /* ===== MOBILE & UI FIX OVERRIDE ===== */
+
+.actionbar{display:flex;gap:8px;flex-wrap:wrap}
+.actionbar .btn{padding:12px 14px;border-radius:10px}
+
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.table-wrap table{min-width:760px}
+
+/* KOP rapi (logo kiri, teks center) */
+.kop{
+  display:grid;
+  grid-template-columns: 80px 1fr 80px;
+  align-items:center;
+  gap:10px;
+}
+.kop-logo{display:flex;justify-content:flex-start}
+.kop-logo img{width:64px;height:64px;object-fit:contain;display:block}
+.kop-info{ text-align:center; line-height:1.25 }
+.kop-info .nama{ font-size:24px; font-weight:900; letter-spacing:.3px }
+.kop-info .line{ font-size:12px; margin-top:4px }
+.kop-spacer{width:80px}
+.kop-divider{border:0;border-top:2px solid #1a4cff;margin:10px 0 14px}
+
+/* Mobile */
+@media (max-width: 640px){
+  body{padding:10px}
+  .container{padding:12px}
+  input,select,textarea{font-size:16px;padding:12px} /* biar enak dipencet */
+  .actionbar{width:100%}
+  .actionbar .btn{width:100%; text-align:center}
+  .kop{grid-template-columns: 64px 1fr 64px}
+  .kop-logo img{width:54px;height:54px}
+  .kop-info .nama{font-size:18px}
+}
+}
+}
